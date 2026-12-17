@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Deadwood Labs — Skyward Exodus, выживание на Unreal Engine 5.9</title>
+<meta name="claude:search" content="Сайт игровой студии Deadwood Labs и её игры-выживания Skyward Exodus на Unreal Engine 5.9. Тёмный лесной лендинг с 3D-травой WebGL, которая колышется и расступается от курсора, карточками игр, прайс-листом изданий и описанием разработки. Похож на сайты инди-студий и страницы предзаказа игр.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1211;--bg2:#0e1816;--line:#1d2f2b;--tx:#cfe0da;--mu:#7d948d;--moon:#e8f1ee;--ac:#9fd3c0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:70px;height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;color:var(--moon);line-height:1.05}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:calc(18px + env(safe-area-inset-top,0px)) 5vw 18px;background:linear-gradient(#0a1211cc,#0a121100);backdrop-filter:blur(2px)}
+.logo{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;color:var(--moon);letter-spacing:.02em}
+.logo b{color:var(--ac);font-weight:600}
+.links{display:flex;gap:34px;font-size:12px;letter-spacing:.2em;font-weight:500;color:var(--mu)}
+.links a:hover{color:var(--moon)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:99px;background:var(--moon);color:var(--bg);font-weight:600;font-size:13px;letter-spacing:.04em;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px #9fd3c033}
+.btn.ghost{background:transparent;color:var(--moon);border:1px solid #3a544d}
+.btn.ghost:hover{border-color:var(--ac);box-shadow:none}
+#hero{position:relative;height:100vh;height:100svh;min-height:560px;background:radial-gradient(circle at 72% 22%,#c9dcd633 0,#c9dcd60d 12%,transparent 30%),linear-gradient(#050a0b,#0c1816 62%,#12221f)}
+#hero::before{content:"";position:absolute;top:13%;right:24%;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#f4f8f6,#c5d6d0 70%);box-shadow:0 0 70px 20px #b8d0c844}
+.fog{position:absolute;inset:auto -20% 0;height:60%;background:radial-gradient(ellipse at 30% 80%,#9fb8b038,transparent 60%),radial-gradient(ellipse at 75% 90%,#9fb8b02a,transparent 55%);animation:fog 28s ease-in-out infinite alternate;pointer-events:none}
+@keyframes fog{to{transform:translateX(8%)}}
+#g{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hc{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 5vw 12vh;max-width:900px;will-change:transform,opacity}
+.tag{font-size:12px;letter-spacing:.3em;color:var(--ac);margin-bottom:22px}
+h1{font-size:clamp(46px,8vw,108px)}
+.hc p{max-width:520px;color:#a9c0b8;margin:22px 0 32px;font-weight:300;font-size:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+main{position:relative;z-index:3;background:var(--bg)}
+section{padding:clamp(70px,11vw,130px) 5vw;max-width:1280px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.3em;color:var(--ac);margin-bottom:16px}
+h2{font-size:clamp(36px,5vw,64px);margin-bottom:44px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2);transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:#3a544d}
+.pv{position:relative;height:220px;overflow:hidden}
+.pv svg{position:absolute;inset:auto 0 0;width:100%;height:70%}
+.p1{background:radial-gradient(circle at 70% 25%,#dbe8e255,transparent 25%),linear-gradient(#0b1716,#1a302b)}
+.p2{background:radial-gradient(circle at 30% 30%,#8aa5c844,transparent 30%),linear-gradient(#0a0f17,#16212b)}
+.p3{background:radial-gradient(circle at 60% 40%,#9fd3c030,transparent 35%),linear-gradient(#0c1514,#15251f)}
+.cb{padding:24px 26px 28px}
+.cb h3{font-size:30px;margin:6px 0 10px}
+.cb p{margin:0;color:var(--mu);font-size:14.5px}
+.mini{font-size:11px;letter-spacing:.2em;color:var(--ac)}
+.arr{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:#0a1211aa;border:1px solid #3a544d;display:grid;place-items:center;transition:.3s;backdrop-filter:blur(4px)}
+.card:hover .arr{background:var(--moon);color:var(--bg)}
+.rows{border-top:1px solid var(--line)}
+.r{display:grid;grid-template-columns:1.1fr 2fr auto 44px;gap:28px;align-items:center;padding:30px 4px;border-bottom:1px solid var(--line);transition:background .3s,padding .3s}
+.r:hover{background:#ffffff06;padding-left:18px}
+.r h3{font-size:30px}
+.r p{margin:0;color:var(--mu);font-size:14.5px}
+.pr{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--moon);white-space:nowrap;text-align:right}
+.rb{width:44px;height:44px;border-radius:50%;border:1px solid #3a544d;display:grid;place-items:center;transition:.3s}
+.r:hover .rb{background:var(--moon);color:var(--bg)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.col{padding:34px 28px 10px 0;border-right:1px solid var(--line);padding-left:28px}
+.col:first-child{padding-left:0}.col:last-child{border-right:0}
+.num{font-family:"Cormorant Garamond",serif;font-size:56px;color:#3a544d;line-height:1}
+.col h3{font-size:28px;margin:16px 0 12px}
+.col p{color:var(--mu);font-size:14.5px;margin:0}
+footer{position:relative;z-index:3;background:linear-gradient(var(--bg),#060b0a);border-top:1px solid var(--line);padding:clamp(70px,10vw,120px) 5vw 36px}
+.fi{max-width:1280px;margin:0 auto}
+footer h2{font-size:clamp(40px,7vw,96px);max-width:900px;margin-bottom:20px}
+footer p{color:var(--mu);max-width:480px;margin:0 0 34px}
+.copy{margin-top:90px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mu);letter-spacing:.08em}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.links{display:none}.grid{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}.col:nth-child(2){border-right:0}.col{padding-bottom:30px;border-bottom:1px solid var(--line)}.col:nth-child(3){padding-left:0}.r{grid-template-columns:1fr auto;gap:10px 16px}.r p{grid-column:1/-1;order:3}.rb{display:none}#hero::before{right:14%}}
+@media(max-width:560px){.cols{grid-template-columns:1fr}.col{border-right:0;padding-left:0}.btn{padding:10px 16px}.logo{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fog{animation:none}.rv{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="pines" viewBox="0 0 400 140" preserveAspectRatio="none"><path fill="#060d0c" d="M0 140V100l14-30 8 14 12-40 12 36 10-22 14 42 12-50 14 48 10-18 16 38 12-54 14 52 12-26 14 44 10-34 14 48 12-60 14 58 12-20 14 40 10-30 14 46 14-56 14 54 12-24 14 38 12-42 14 50 12-30 10 32 14-46 12 44 12-18 14 36V140z"/></symbol></defs></svg>
+
+<nav>
+  <a class="logo" href="#top">Deadwood <b>Labs</b></a>
+  <div class="links"><a href="#games">ИГРЫ</a><a href="#editions">ИЗДАНИЯ</a><a href="#systems">СИСТЕМЫ</a><a href="#about">О СТУДИИ</a></div>
+  <a class="btn" href="#editions">Предзаказ →</a>
+</nav>
+
+<header id="top"><div id="hero">
+  <div class="fog"></div>
+  <div class="hc" id="hc">
+    <div class="tag">SKYWARD EXODUS · UNREAL ENGINE 5.9</div>
+    <h1>Лес помнит<br>каждый шаг</h1>
+    <p>Тихая тайга, разбитый самолёт и ржавый автопарк. Выживай, строй, чини и уходи в дрифт по лесным дорогам.</p>
+    <div class="row"><a class="btn" href="#games">Смотреть игру</a><a class="btn ghost" href="#systems">Как это устроено</a></div>
+  </div>
+</div></header>
+<canvas id="g"></canvas>
+
+<main>
+<section id="games">
+  <div class="eyebrow rv">01 — ИГРЫ И ПРОЕКТЫ</div>
+  <h2 class="rv">Всё, что растёт<br>в нашем лесу</h2>
+  <div class="grid">
+    <a class="card rv" href="#editions"><div class="pv p1"><svg><use href="#pines"/></svg></div><span class="arr">↗</span>
+      <div class="cb"><div class="mini">ГЛАВНЫЙ ПРОЕКТ · UE 5.9</div><h3>Skyward Exodus</h3><p>Разбор домов, стройка, автопарк до 16 машин: «Жигули», «копейка», ВАЗ-2114, «Нива», «Волга» и перестройка в советский автобус. Stage 1–4, дрифт-корч с 3D-дымом, колёса до 17" / 45" и радио с лесной музыкой.</p></div></a>
+    <a class="card rv" href="#about"><div class="pv p2"><svg><use href="#pines"/></svg></div><span class="arr">↗</span>
+      <div class="cb"><div class="mini">В РАЗРАБОТКЕ</div><h3>Следующие игры</h3><p>Задел под будущие проекты студии под единым брендом: тот же холодный лес, тот же упор на физику и атмосферу.</p></div></a>
+    <a class="card rv" href="#systems"><div class="pv p3"><svg><use href="#pines"/></svg></div><span class="arr">↗</span>
+      <div class="cb"><div class="mini">ДНЕВНИКИ И ТЕСТЫ</div><h3>Разборы и дневники</h3><p>Физика, разрушения, погода, режимы сложности и 250+ достижений: честно показываем, как всё работает и ломается.</p></div></a>
+  </div>
+</section>
+
+<section id="editions">
+  <div class="eyebrow rv">02 — ИЗДАНИЯ И РЕЖИМЫ</div>
+  <h2 class="rv">Выбери свой<br>способ выжить</h2>
+  <div class="rows rv">
+    <a class="r" href="#"><h3>Стандартное издание</h3><p>Базовый доступ к игре и сценарий крушения самолёта в воде.</p><div class="pr">599 грн</div><span class="rb">→</span></a>
+    <a class="r" href="#"><h3>Ultimate Edition</h3><p>Расширенный ассортимент кастома: диски до 17", шины до 45", обвесы и салон, плюс сценарий падения самолёта на пляж.</p><div class="pr">799 грн</div><span class="rb">→</span></a>
+    <a class="r" href="#"><h3>Режимы сложности</h3><p>Лёгкий: 3 самовозрождения без потери лута в соло, подъём друга в команде. Средний: 1 самовозрождение с потерей лута в соло, медпункт для друга. Хардкор и Кошмар: без возрождений. Плюс Кастом.</p><div class="pr">5 режимов</div><span class="rb">→</span></a>
+    <a class="r" href="#"><h3>Достижения</h3><p>250+ уникальных достижений с общим зачётом на команду и сессию. В Лёгком и Кастомном режимах доступны только 4 ознакомительных.</p><div class="pr">250+</div><span class="rb">→</span></a>
+  </div>
+</section>
+
+<section id="systems">
+  <div class="eyebrow rv">03 — КАК УСТРОЕНА РАЗРАБОТКА</div>
+  <h2 class="rv">Железо, ветер,<br>звук и люди</h2>
+  <div class="cols rv">
+    <div class="col"><div class="num">01</div><h3>Физика и железо</h3><p>Реалистичная логика авто. Урон по скорости: 500 глушит мотор, 1000 даёт тяжёлые повреждения при целой подвеске. Переборка мотора и КПП, толкач и переход в автобус.</p></div>
+    <div class="col"><div class="num">02</div><h3>Мир и среда</h3><p>Ветер, аэродинамика, дождь, сцепление дрифт-шин, слух и нюх ИИ. Разрушения через Chaos / Geometry Collection.</p></div>
+    <div class="col"><div class="num">03</div><h3>Атмосфера и звук</h3><p>Радио в салоне с грустной лесной музыкой без авторских прав через MetaSounds. Динамика звука при открытии двери и окна, расход АКБ.</p></div>
+    <div class="col"><div class="num">04</div><h3>Мультиплеер до 32</h3><p>Общие сессии, лимит 16 машин, кооператив и общие достижения на всех участников.</p></div>
+  </div>
+</section>
+<span id="about"></span>
+</main>
+
+<footer>
+  <div class="fi">
+    <h2 class="rv">Хочешь следить за разработкой?</h2>
+    <p class="rv">Дневники, тесты физики и новости о релизе мы публикуем первыми в наших каналах.</p>
+    <div class="row rv"><a class="btn" href="https://t.me/Deadwood_Labs" target="_blank" rel="noopener">Telegram</a><a class="btn ghost" href="https://www.youtube.com/@MORIANCH" target="_blank" rel="noopener">YouTube</a><a class="btn ghost" href="mailto:grabijcukmaksim223@gmail.com">Обратная связь</a></div>
+    <div class="copy"><span>© 2026 Deadwood Labs</span><a href="mailto:grabijcukmaksim223@gmail.com">grabijcukmaksim223@gmail.com</a></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var cv=document.getElementById('g'),hc=document.getElementById('hc');
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var R;try{R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'})}catch(e){return}
+R.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+var S=new THREE.Scene(),FOG=0x0f1d1a;
+var C=new THREE.PerspectiveCamera(55,1,.1,80);
+var N=innerWidth<700?16000:42000;
+var pg=new THREE.PlaneGeometry(1,1,1,4);pg.translate(0,.5,0);
+var ig=new THREE.InstancedBufferGeometry();ig.index=pg.index;ig.setAttribute('position',pg.attributes.position);
+var a=new Float32Array(N*4),r=new Float32Array(N);
+for(var i=0;i<N;i++){a[i*4]=(Math.random()-.5)*46;a[i*4+1]=5.5-Math.pow(Math.random(),.8)*32;a[i*4+2]=.8+Math.random()*.9;a[i*4+3]=Math.random()*6.28;r[i]=Math.random()}
+ig.setAttribute('iA',new THREE.InstancedBufferAttribute(a,4));ig.setAttribute('iR',new THREE.InstancedBufferAttribute(r,1));ig.instanceCount=N;
+var U={uT:{value:0},uM:{value:new THREE.Vector2(99,99)},uM2:{value:new THREE.Vector2(99,99)},uS:{value:0},uF:{value:new THREE.Color(FOG)}};
+var mat=new THREE.ShaderMaterial({uniforms:U,side:THREE.DoubleSide,
+vertexShader:'attribute vec4 iA;attribute float iR;uniform float uT,uS;uniform vec2 uM,uM2;varying float vH,vR,vD;'+
+'void main(){float h=position.y;vec3 p=position;float dz=max(0.,-(modelViewMatrix*vec4(iA.x,0.,iA.y,1.)).z);p.x*=(1.0-h*.93*(1.-min(dz*.02,.5)))*.05*(.7+iR*.7)*(1.+dz*.07);p.y*=iA.z;'+
+'float th=iR*.7;float vis=uS<=th?1.:max(0.,1.-(uS-th)*4.);p.y*=vis;'+
+'float c=cos(iA.w),s=sin(iA.w);p.xz=vec2(c*p.x-s*p.z,s*p.x+c*p.z);'+
+'vec2 b=iA.xy;float g=pow(max(0.,sin(b.x*.22-uT*1.1+b.y*.09)),3.);'+
+'float w=sin(uT*1.2+b.x*.7+b.y*.5+iR*6.)*.1+g*.5+.12+uS*(.6+iR)*3.;'+
+'vec2 d1=b-uM,d2=b-uM2;float f1=smoothstep(3.2,0.,length(d1)),f2=smoothstep(4.,0.,length(d2))*.6;'+
+'vec2 push=normalize(d1+.001)*f1*1.3+normalize(d2+.001)*f2*1.1;'+
+'float bend=h*h*iA.z;vec2 off=(vec2(1.,.3)*w+push)*bend;p.xz+=off;p.y-=length(off)*h*.5;'+
+'vec4 mv=modelViewMatrix*vec4(b.x+p.x,p.y,b.y+p.z,1.);vH=h;vR=iR;vD=length(mv.xyz);gl_Position=projectionMatrix*mv;}',
+fragmentShader:'uniform vec3 uF;varying float vH,vR,vD;'+
+'void main(){vec3 base=vec3(.03,.09,.07),tip=vec3(.30,.55,.46);vec3 c=mix(base,tip,pow(vH,1.3));c*=.82+vR*.36;c+=vec3(.06,.1,.12)*vH*vH;'+
+'c=mix(c,uF,smoothstep(8.,42.,vD));gl_FragColor=vec4(c,1.);}'});
+var m=new THREE.Mesh(ig,mat);m.frustumCulled=false;S.add(m);
+var gr=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshBasicMaterial({color:0x040b0a}));gr.rotation.x=-Math.PI/2;gr.position.y=-.02;S.add(gr);
+S.fog=new THREE.Fog(FOG,10,44);
+var pm=new THREE.MeshBasicMaterial({color:0x061110});
+for(var k=0;k<70;k++){var hh=5+Math.random()*7,cn=new THREE.Mesh(new THREE.ConeGeometry(1+Math.random()*.9,hh,6),pm);cn.position.set((Math.random()-.5)*70,hh/2,-34-Math.random()*8);S.add(cn)}
+var ray=new THREE.Raycaster(),pl=new THREE.Plane(new THREE.Vector3(0,1,0),-.5),v=new THREE.Vector2(),hit=new THREE.Vector3();
+var nx=0,ny=0,has=false,sp=0,st=0,done=false,t=0,mx=99,mz=99,m2x=99,m2z=99,last=performance.now(),cxp=0;
+function size(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+function mv(e){var p=e.touches?e.touches[0]:e;nx=p.clientX/innerWidth*2-1;ny=-(p.clientY/innerHeight)*2+1;has=true}
+addEventListener('pointermove',mv,{passive:true});
+addEventListener('pointerleave',function(){has=false});
+addEventListener('resize',size);size();
+function frame(now){
+requestAnimationFrame(frame);
+now=now||performance.now();var dt=Math.min(.05,(now-last)/1000);last=now;var k=function(r){return 1-Math.exp(-r*dt)};
+st=Math.min(1.1,scrollY/(innerHeight*.85));sp+=(st-sp)*k(9);
+hc.style.opacity=Math.max(0,1-sp*1.6);hc.style.transform='translateY('+(-sp*60)+'px)';
+if(sp>.995&&st>=1){if(!done){R.clear();done=true}return}
+done=false;t+=reduce?0:dt;
+var tx=99,tz=99;
+if(has){v.set(nx,ny);ray.setFromCamera(v,C);if(ray.ray.intersectPlane(pl,hit)){tx=hit.x;tz=hit.z}}
+if(tx>90){mx=m2x=99;mz=m2z=99}else{if(mx>90){mx=m2x=tx;mz=m2z=tz}mx+=(tx-mx)*k(18);mz+=(tz-mz)*k(18);m2x+=(tx-m2x)*k(6);m2z+=(tz-m2z)*k(6)}
+U.uM.value.set(mx,mz);U.uM2.value.set(m2x,m2z);U.uT.value=t;U.uS.value=sp;
+cxp+=((has?nx*.8:0)-cxp)*k(1.8);C.position.set(cxp+Math.sin(t*.25)*.2,3.6,7.5);C.lookAt(0,1.2,-10);
+R.render(S,C);
+}
+frame();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
