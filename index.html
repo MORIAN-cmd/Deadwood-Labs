@@ -1,209 +1,1143 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Deadwood Labs — Skyward Exodus, выживание на Unreal Engine 5.9</title>
-<meta name="claude:search" content="Сайт игровой студии Deadwood Labs и её игры-выживания Skyward Exodus на Unreal Engine 5.9. Тёмный лесной лендинг с 3D-травой WebGL, которая колышется и расступается от курсора, карточками игр, прайс-листом изданий и описанием разработки. Похож на сайты инди-студий и страницы предзаказа игр.">
+<title>Deadwood Labs — Skyward Exodus</title>
+<meta name="claude:search" content="One-screen landing for the indie game studio Deadwood Labs and its survival simulator Skyward Exodus on Unreal Engine 5.9. Vintage engraving collage on sand paper with a giant extruded title, six cut-out silhouettes and dark blue ink blobs. Moving the cursor pours viscous ink that merges with the corner blobs and reveals a hidden second layer of text.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&family=Bebas+Neue&family=Fira+Mono:wght@500&display=block" rel="stylesheet">
+
 <style>
-:root{--bg:#0a1211;--bg2:#0e1816;--line:#1d2f2b;--tx:#cfe0da;--mu:#7d948d;--moon:#e8f1ee;--ac:#9fd3c0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:70px;height:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;color:var(--moon);line-height:1.05}
-nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:calc(18px + env(safe-area-inset-top,0px)) 5vw 18px;background:linear-gradient(#0a1211cc,#0a121100);backdrop-filter:blur(2px)}
-.logo{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;color:var(--moon);letter-spacing:.02em}
-.logo b{color:var(--ac);font-weight:600}
-.links{display:flex;gap:34px;font-size:12px;letter-spacing:.2em;font-weight:500;color:var(--mu)}
-.links a:hover{color:var(--moon)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:99px;background:var(--moon);color:var(--bg);font-weight:600;font-size:13px;letter-spacing:.04em;transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px #9fd3c033}
-.btn.ghost{background:transparent;color:var(--moon);border:1px solid #3a544d}
-.btn.ghost:hover{border-color:var(--ac);box-shadow:none}
-#hero{position:relative;height:100vh;height:100svh;min-height:560px;background:radial-gradient(circle at 72% 22%,#c9dcd633 0,#c9dcd60d 12%,transparent 30%),linear-gradient(#050a0b,#0c1816 62%,#12221f)}
-#hero::before{content:"";position:absolute;top:13%;right:24%;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#f4f8f6,#c5d6d0 70%);box-shadow:0 0 70px 20px #b8d0c844}
-.fog{position:absolute;inset:auto -20% 0;height:60%;background:radial-gradient(ellipse at 30% 80%,#9fb8b038,transparent 60%),radial-gradient(ellipse at 75% 90%,#9fb8b02a,transparent 55%);animation:fog 28s ease-in-out infinite alternate;pointer-events:none}
-@keyframes fog{to{transform:translateX(8%)}}
-#g{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.hc{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 5vw 12vh;max-width:900px;will-change:transform,opacity}
-.tag{font-size:12px;letter-spacing:.3em;color:var(--ac);margin-bottom:22px}
-h1{font-size:clamp(46px,8vw,108px)}
-.hc p{max-width:520px;color:#a9c0b8;margin:22px 0 32px;font-weight:300;font-size:18px}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-main{position:relative;z-index:3;background:var(--bg)}
-section{padding:clamp(70px,11vw,130px) 5vw;max-width:1280px;margin:0 auto}
-.eyebrow{font-size:12px;letter-spacing:.3em;color:var(--ac);margin-bottom:16px}
-h2{font-size:clamp(36px,5vw,64px);margin-bottom:44px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2);transition:transform .35s,border-color .35s}
-.card:hover{transform:translateY(-6px);border-color:#3a544d}
-.pv{position:relative;height:220px;overflow:hidden}
-.pv svg{position:absolute;inset:auto 0 0;width:100%;height:70%}
-.p1{background:radial-gradient(circle at 70% 25%,#dbe8e255,transparent 25%),linear-gradient(#0b1716,#1a302b)}
-.p2{background:radial-gradient(circle at 30% 30%,#8aa5c844,transparent 30%),linear-gradient(#0a0f17,#16212b)}
-.p3{background:radial-gradient(circle at 60% 40%,#9fd3c030,transparent 35%),linear-gradient(#0c1514,#15251f)}
-.cb{padding:24px 26px 28px}
-.cb h3{font-size:30px;margin:6px 0 10px}
-.cb p{margin:0;color:var(--mu);font-size:14.5px}
-.mini{font-size:11px;letter-spacing:.2em;color:var(--ac)}
-.arr{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:#0a1211aa;border:1px solid #3a544d;display:grid;place-items:center;transition:.3s;backdrop-filter:blur(4px)}
-.card:hover .arr{background:var(--moon);color:var(--bg)}
-.rows{border-top:1px solid var(--line)}
-.r{display:grid;grid-template-columns:1.1fr 2fr auto 44px;gap:28px;align-items:center;padding:30px 4px;border-bottom:1px solid var(--line);transition:background .3s,padding .3s}
-.r:hover{background:#ffffff06;padding-left:18px}
-.r h3{font-size:30px}
-.r p{margin:0;color:var(--mu);font-size:14.5px}
-.pr{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--moon);white-space:nowrap;text-align:right}
-.rb{width:44px;height:44px;border-radius:50%;border:1px solid #3a544d;display:grid;place-items:center;transition:.3s}
-.r:hover .rb{background:var(--moon);color:var(--bg)}
-.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
-.col{padding:34px 28px 10px 0;border-right:1px solid var(--line);padding-left:28px}
-.col:first-child{padding-left:0}.col:last-child{border-right:0}
-.num{font-family:"Cormorant Garamond",serif;font-size:56px;color:#3a544d;line-height:1}
-.col h3{font-size:28px;margin:16px 0 12px}
-.col p{color:var(--mu);font-size:14.5px;margin:0}
-footer{position:relative;z-index:3;background:linear-gradient(var(--bg),#060b0a);border-top:1px solid var(--line);padding:clamp(70px,10vw,120px) 5vw 36px}
-.fi{max-width:1280px;margin:0 auto}
-footer h2{font-size:clamp(40px,7vw,96px);max-width:900px;margin-bottom:20px}
-footer p{color:var(--mu);max-width:480px;margin:0 0 34px}
-.copy{margin-top:90px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mu);letter-spacing:.08em}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}
-.rv.in{opacity:1;transform:none}
-@media(max-width:900px){.links{display:none}.grid{grid-template-columns:1fr}.cols{grid-template-columns:1fr 1fr}.col:nth-child(2){border-right:0}.col{padding-bottom:30px;border-bottom:1px solid var(--line)}.col:nth-child(3){padding-left:0}.r{grid-template-columns:1fr auto;gap:10px 16px}.r p{grid-column:1/-1;order:3}.rb{display:none}#hero::before{right:14%}}
-@media(max-width:560px){.cols{grid-template-columns:1fr}.col{border-right:0;padding-left:0}.btn{padding:10px 16px}.logo{font-size:20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fog{animation:none}.rv{transition:none}}
+:root{--sand:#e8d9b8;--ink:#101d4a;--aqua:#8fd3d1;--s:1;--ox:0px;--oy:0px;--n:1;--ring:70px;--pt:20px}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--sand)}
+.hero{position:fixed;inset:0;overflow:hidden;touch-action:none;background:var(--sand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");isolation:isolate}
+.copy,.scene{position:absolute;left:0;top:0;width:1440px;height:968px;transform-origin:0 0;transform:translate(var(--ox),var(--oy)) scale(var(--s))}
+.copy{z-index:1}#gl{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.scene{z-index:3;pointer-events:none}
+h1{margin:0;font:inherit}
+.l1,.l2{position:absolute;font:800 118px/1 Rubik,Impact,sans-serif;white-space:nowrap;color:var(--sand);-webkit-text-stroke:.07em var(--ink);paint-order:stroke fill}
+.l1{left:71px;top:208px}.l2{left:68px;top:330px;font-size:136px;letter-spacing:.05em}
+.pre{opacity:0}
+.tag,.cap{position:absolute;margin:0;font:500 17.7px/27.1px "Fira Mono",monospace;letter-spacing:.06em;color:var(--ink);white-space:nowrap}
+.tag{left:63px;top:516px}.cap{left:63px;top:601px;font-size:15px}
+.obj{position:absolute;will-change:transform}.obj svg{display:block;width:100%;height:auto;overflow:visible}
+.nav{position:fixed;z-index:4;inset:0 0 auto 0;height:calc(96px*var(--n));color:#F3FFFF;mix-blend-mode:difference;pointer-events:none;font-family:"Bebas Neue",Impact,sans-serif}
+.nav *{pointer-events:auto;color:inherit}
+.logo{position:absolute;left:calc(47.8px*var(--n));top:calc(32px*var(--n));display:flex;align-items:center;gap:calc(13px*var(--n));text-decoration:none;font-size:calc(24px*var(--n));letter-spacing:.02em}
+.logo svg{width:calc(44px*var(--n));height:calc(47px*var(--n))}
+.links{position:absolute;right:calc(57.7px*var(--n));top:calc(34px*var(--n));display:flex;gap:calc(47px*var(--n))}
+.links a{font-size:calc(24px*var(--n));letter-spacing:.01em;padding:calc(4px*var(--n)) 0;text-decoration:none}
+.ring{position:fixed;z-index:5;left:0;top:0;width:var(--ring);height:var(--ring);margin:calc(var(--ring)/-2) 0 0 calc(var(--ring)/-2);border:1.5px solid #fff;border-radius:50%;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:opacity .25s}
+.p .copy{position:relative;transform:none;width:auto;height:auto;padding:var(--pt) 24px 0}
+.p .l1,.p .l2{position:static;display:block}.p .l1{font-size:min(17vw,96px)}.p .l2{font-size:min(23.7vw,134px);margin-top:-.04em}
+.p .tag,.p .cap{position:static;white-space:normal;font-size:max(13px,min(3.6vw,18px));line-height:1.5}
+.p .tag{margin-top:min(7vw,34px)}.p .tag br{display:none}.p .cap{margin-top:min(4vw,20px)}
+.p .links{gap:calc(18px*var(--n))}
+@media(max-width:560px){.links a:nth-child(n+3){display:none}}
+.bw{position:absolute;left:0;top:0;width:1440px;height:968px;transform-origin:0 0;transform:translate(var(--ox),var(--oy)) scale(var(--s));z-index:4;pointer-events:none}
+.badges{position:absolute;left:63px;top:636px;display:flex;gap:14px}
+.bd{position:relative;display:block;width:104px;height:78px;pointer-events:auto;text-decoration:none;filter:drop-shadow(0 8px 9px rgba(0,0,0,.28));transition:transform .25s cubic-bezier(.3,0,.4,1),filter .25s;animation:bdin .8s 1.4s cubic-bezier(.3,0,.4,1) backwards;outline:none}
+.bd img{display:block;width:100%;height:100%}
+.bd:hover,.bd:focus-visible{transform:translateY(-6px) scale(1.05);filter:drop-shadow(0 16px 14px rgba(0,0,0,.34)) brightness(1.1)}
+.bd:active{transform:translateY(-1px) scale(.97)}
+.bd::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 12px);left:50%;transform:translate(-50%,6px);white-space:nowrap;background:var(--sand);color:var(--ink);font:500 13px "Fira Mono",monospace;letter-spacing:.04em;padding:7px 11px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.bd:hover::after,.bd:focus-visible::after,.bd.on::after{opacity:1;transform:translate(-50%,0)}
+@keyframes bdin{from{opacity:0;transform:translateY(18px)}}
+.p .bw{transform:none;left:0;top:auto;bottom:max(14px,env(safe-area-inset-bottom));width:100%;height:auto;display:flex;justify-content:center}
+.p .badges{position:static;gap:10px}.p .bd{width:74px;height:56px}
+@media(prefers-reduced-motion:reduce){.bd{animation:none}}
+.ov{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:rgba(16,29,74,.74);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.ov.show{opacity:1;visibility:visible}
+.pn{position:relative;width:100%;max-width:780px;max-height:min(88vh,840px);overflow:auto;overscroll-behavior:contain;background:var(--sand);color:var(--ink);border-radius:16px;padding:clamp(24px,4vw,46px);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 2px var(--ink);transform:translateY(18px) scale(.98);transition:transform .35s cubic-bezier(.3,0,.4,1);font:500 15.5px/1.65 Rubik,system-ui,sans-serif}
+.ov.show .pn{transform:none}
+.pn h2{margin:0 36px 8px 0;font:800 clamp(24px,4vw,38px)/1.05 Rubik,Impact,sans-serif;letter-spacing:.01em;text-shadow:2px 2px 0 rgba(16,29,74,.18)}
+.pn h3{margin:28px 0 10px;font:400 clamp(22px,3vw,28px)/1.1 "Bebas Neue",Impact,sans-serif;letter-spacing:.05em}
+.pn p{margin:12px 0}
+.pn ul.t{margin:12px 0;padding:0;list-style:none;display:grid;gap:12px}
+.pn .t li{padding-left:16px;border-left:3px solid var(--ink)}
+.pn li b{font-weight:800}
+.x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font:500 20px/1 Rubik,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.x:hover,.x:focus-visible{background:var(--ink);color:var(--sand);outline:none}
+@media(prefers-reduced-motion:reduce){.ov,.pn{transition:none}}
+.ed{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.edc{border:2px solid var(--ink);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.edc.fd{background:var(--ink);color:var(--sand)}
+.edc h3{margin:0}.price{font:400 44px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.03em}
+.chk{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px;flex:1}.chk li{padding-left:22px;position:relative}.chk li::before{content:"\2713";position:absolute;left:0;font-weight:800}
+.bt{align-self:flex-start;border:2px solid currentColor;background:transparent;color:inherit;border-radius:99px;padding:9px 18px 7px;font:400 19px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.07em;cursor:pointer;transition:background .2s,color .2s}
+.bt:hover,.bt:focus-visible{background:var(--ink);color:var(--sand);outline:none}.fd .bt:hover,.fd .bt:focus-visible{background:var(--sand);color:var(--ink)}
+.note{font-size:13px;opacity:.7}
+.stg{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.stg button{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:8px 16px 6px;font:400 19px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.07em;cursor:pointer;transition:background .2s,color .2s}
+.stg button.on,.stg button:hover{background:var(--ink);color:var(--sand)}
+.st{display:grid;gap:10px;margin:8px 0 14px}.sr{display:grid;grid-template-columns:78px 1fr 118px;gap:12px;align-items:center;font-size:14px}
+.sr i{display:block;height:12px;border:1.5px solid var(--ink);border-radius:7px;overflow:hidden}.sr b{display:block;height:100%;background:var(--ink) repeating-linear-gradient(45deg,transparent 0 3px,rgba(232,217,184,.45) 3px 4px);transition:width .45s cubic-bezier(.3,0,.4,1)}.sr em{font-style:normal;font-weight:800;text-align:right}
+.sys{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.sc{border:2px solid var(--ink);border-radius:12px;padding:16px}.sc h3{margin:0 0 6px}.sc p{margin:0;font-size:14px}
+.dl{border-left:3px solid var(--ink);padding:2px 0 2px 16px;margin:18px 0}.dh{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.dh b{font-weight:800;font-size:17px}
+.vr{font:400 22px/1 "Bebas Neue",Impact,sans-serif;background:var(--ink);color:var(--sand);padding:4px 9px 2px;border-radius:6px}
+.chip{margin-left:auto;font:400 15px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;border:1.5px solid var(--ink);border-radius:99px;padding:4px 10px 2px}.chip.run{background:var(--ink);color:var(--sand)}
+.pb{height:8px;border:1.5px solid var(--ink);border-radius:5px;margin:10px 0 6px;overflow:hidden}.pb i{display:block;height:100%;background:var(--ink)}.dl p{margin:4px 0 0;font-size:14px}
+.snd{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:8px;padding:8px 14px 7px;background:var(--sand);color:var(--ink);border:1.5px solid var(--ink);border-radius:99px;font:400 18px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.snd:hover,.snd:focus-visible{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);outline:none}.snd:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.snd[aria-pressed=true]{background:var(--ink);color:var(--sand);box-shadow:3px 3px 0 rgba(16,29,74,.35)}.snd:not([aria-pressed=true]) .wv{opacity:.25}
+.p .snd{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 68px)}
+.gal{display:grid;grid-template-columns:1.78fr 1fr;gap:12px;margin:16px 0;align-items:start}.gal figure{margin:0;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#f2ead6}.gal img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.3,0,.4,1)}.gal figure{overflow:hidden}.gal figure:hover img{transform:scale(1.04)}.gal figcaption{padding:6px 10px 5px;font:500 12px/1.3 "Fira Mono",monospace;letter-spacing:.05em;border-top:2px solid var(--ink);position:relative;background:var(--sand)}
+@media(max-width:640px){.gal{grid-template-columns:1fr}}
+@media(max-width:640px){.ed,.sys{grid-template-columns:1fr}.sr{grid-template-columns:64px 1fr 100px}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="pines" viewBox="0 0 400 140" preserveAspectRatio="none"><path fill="#060d0c" d="M0 140V100l14-30 8 14 12-40 12 36 10-22 14 42 12-50 14 48 10-18 16 38 12-54 14 52 12-26 14 44 10-34 14 48 12-60 14 58 12-20 14 40 10-30 14 46 14-56 14 54 12-24 14 38 12-42 14 50 12-30 10 32 14-46 12 44 12-18 14 36V140z"/></symbol></defs></svg>
 
-<nav>
-  <a class="logo" href="#top">Deadwood <b>Labs</b></a>
-  <div class="links"><a href="#games">ИГРЫ</a><a href="#editions">ИЗДАНИЯ</a><a href="#systems">СИСТЕМЫ</a><a href="#about">О СТУДИИ</a></div>
-  <a class="btn" href="#editions">Предзаказ →</a>
-</nav>
-
-<header id="top"><div id="hero">
-  <div class="fog"></div>
-  <div class="hc" id="hc">
-    <div class="tag">SKYWARD EXODUS · UNREAL ENGINE 5.9</div>
-    <h1>Лес помнит<br>каждый шаг</h1>
-    <p>Тихая тайга, разбитый самолёт и ржавый автопарк. Выживай, строй, чини и уходи в дрифт по лесным дорогам.</p>
-    <div class="row"><a class="btn" href="#games">Смотреть игру</a><a class="btn ghost" href="#systems">Как это устроено</a></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="h1" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 1H4" stroke="#e8d9b8" stroke-width=".9"/></pattern>
+<pattern id="h2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 1H5" stroke="#e8d9b8" stroke-width=".8"/></pattern>
+<pattern id="hv" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><path d="M1 0V3.2" stroke="#e8d9b8" stroke-width=".8"/></pattern>
+<pattern id="hk" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 1H4.5" stroke="#101d4a" stroke-width=".9"/></pattern>
+<symbol id="sp" viewBox="0 0 36 72"><path d="M18 1 27 24H22L31 44H25L35 66H1L11 44H5L14 24H9Z" fill="#101d4a" stroke="#e8d9b8" stroke-width="1.3" stroke-linejoin="round"/><path d="M18 1 27 24H22L31 44H25L35 66H18Z" fill="url(#h1)"/><path d="M18 8V64" stroke="#e8d9b8" stroke-width=".8" opacity=".6"/><rect x="16" y="66" width="4" height="6" fill="#101d4a" stroke="#e8d9b8" stroke-width="1"/></symbol>
+</defs></svg>
+  <div class="hero" id="hero">
+  <div class="copy">
+    <h1 aria-label="Skyward Exodus" class="pre" id="h1">
+      <span class="l1">SKYWARD</span>
+      <span class="l2">EXODUS</span>
+    </h1>
+    <p class="tag">Northern taiga, a crashed plane and a 16-car garage <br>— build, tune Stage 1–4 and drift the forest roads.</p>
+    <p class="cap">Deadwood Labs · UE 5.9</p>
   </div>
-</div></header>
-<canvas id="g"></canvas>
 
-<main>
-<section id="games">
-  <div class="eyebrow rv">01 — ИГРЫ И ПРОЕКТЫ</div>
-  <h2 class="rv">Всё, что растёт<br>в нашем лесу</h2>
-  <div class="grid">
-    <a class="card rv" href="#editions"><div class="pv p1"><svg><use href="#pines"/></svg></div><span class="arr">↗</span>
-      <div class="cb"><div class="mini">ГЛАВНЫЙ ПРОЕКТ · UE 5.9</div><h3>Skyward Exodus</h3><p>Разбор домов, стройка, автопарк до 16 машин: «Жигули», «копейка», ВАЗ-2114, «Нива», «Волга» и перестройка в советский автобус. Stage 1–4, дрифт-корч с 3D-дымом, колёса до 17" / 45" и радио с лесной музыкой.</p></div></a>
-    <a class="card rv" href="#about"><div class="pv p2"><svg><use href="#pines"/></svg></div><span class="arr">↗</span>
-      <div class="cb"><div class="mini">В РАЗРАБОТКЕ</div><h3>Следующие игры</h3><p>Задел под будущие проекты студии под единым брендом: тот же холодный лес, тот же упор на физику и атмосферу.</p></div></a>
-    <a class="card rv" href="#systems"><div class="pv p3"><svg><use href="#pines"/></svg></div><span class="arr">↗</span>
-      <div class="cb"><div class="mini">ДНЕВНИКИ И ТЕСТЫ</div><h3>Разборы и дневники</h3><p>Физика, разрушения, погода, режимы сложности и 250+ достижений: честно показываем, как всё работает и ломается.</p></div></a>
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <div class="scene" aria-hidden="true">
+    <div class="obj" id="o-pine" style="left:1090px;top:290px;width:250px">
+      <svg viewBox="0 0 250 330">
+        <use href="#sp" x="90" y="0" width="76" height="152"/>
+        <use href="#sp" x="30" y="120" width="56" height="112"/>
+        <use href="#sp" x="165" y="100" width="60" height="120"/>
+        <use href="#sp" x="0" y="180" width="62" height="124"/>
+        <use href="#sp" x="188" y="170" width="62" height="138"/>
+        <use href="#sp" x="55" y="150" width="85" height="160"/>
+        <use href="#sp" x="130" y="140" width="80" height="168"/>
+        <path d="M0 312Q60 300 125 308T250 306V330H0Z" fill="#101d4a" stroke="#e8d9b8" stroke-width="1.5"/>
+        <path d="M0 312Q60 300 125 308T250 306V330H0Z" fill="url(#hv)"/>
+      </svg>
+    </div>
+
+    <div class="obj" id="o-owl" style="left:690px;top:380px;width:120px">
+      <svg viewBox="0 0 120 290">
+        <defs>
+          <g id="twl" fill="none" stroke-linecap="round">
+            <path d="M22 286 44 98M98 286 76 98M26 250H94M32 200H88M38 150H82M26 250 88 200M94 250 32 200M32 200 82 150M88 200 38 150M57 98V150M63 98V150M57 112H63M57 128H63"/>
+          </g>
+        </defs>
+        <use href="#twl" stroke="#e8d9b8" stroke-width="9"/>
+        <use href="#twl" stroke="#101d4a" stroke-width="4.5"/>
+        <g fill="#101d4a" stroke="#e8d9b8" stroke-width="2.5" stroke-linejoin="round">
+          <rect x="30" y="84" width="60" height="14"/>
+          <rect x="38" y="42" width="44" height="42"/>
+          <path d="M28 42 60 12 92 42Z"/>
+        </g>
+        <g fill="url(#hv)">
+          <rect x="38" y="42" width="44" height="42"/>
+        </g>
+        <path d="M28 42 60 12 92 42Z" fill="url(#h2)"/>
+        <rect x="48" y="52" width="24" height="14" fill="#e8d9b8"/>
+        <path d="M60 12V2" stroke="#101d4a" stroke-width="3"/>
+      </svg>
+    </div>
+
+    <div class="obj" id="o-lamp" style="left:570px;top:770px;width:110px">
+      <svg viewBox="0 0 110 170">
+        <g fill="#101d4a" stroke="#e8d9b8" stroke-width="3" stroke-linejoin="round">
+          <path d="M35 40 Q55 -10 75 40" fill="none"/>
+          <rect x="25" y="40" width="60" height="14"/>
+          <path d="M28 54h54l8 90H20Z"/>
+          <rect x="14" y="144" width="82" height="16"/>
+        </g>
+        <path d="M40 66h30l5 66H35Z" fill="#8fd3d1"/>
+        <path d="M55 80q10 16 0 36q-10-20 0-36Z" fill="#101d4a"/>
+      </svg>
+    </div>
+
+    <div class="obj" id="o-car" style="left:20px;top:722px;width:430px">
+      <svg viewBox="0 0 520 250">
+        <defs>
+          <g id="wh">
+            <circle r="42" fill="#101d4a" stroke="#e8d9b8" stroke-width="3.5"/>
+            <circle r="30" fill="url(#h1)"/>
+            <circle r="16" fill="#e8d9b8"/>
+            <path d="M-16 0H16M0-16V16M-11-11 11 11M-11 11 11-11" stroke="#101d4a" stroke-width="2"/>
+          </g>
+        </defs>
+        <g stroke="#101d4a" stroke-width="2.5" fill="#e8d9b8">
+          <circle cx="28" cy="215" r="24"/>
+          <circle cx="62" cy="228" r="22"/>
+          <circle cx="30" cy="184" r="20"/>
+          <circle cx="62" cy="198" r="26"/>
+          <circle cx="92" cy="236" r="16"/>
+          <circle cx="20" cy="150" r="18"/>
+          <circle cx="44" cy="136" r="14"/>
+          <circle cx="14" cy="118" r="12"/>
+        </g>
+        <g fill="url(#hk)">
+          <circle cx="28" cy="215" r="24"/>
+          <circle cx="62" cy="228" r="22"/>
+          <circle cx="30" cy="184" r="20"/>
+          <circle cx="62" cy="198" r="26"/>
+          <circle cx="92" cy="236" r="16"/>
+          <circle cx="20" cy="150" r="18"/>
+          <circle cx="44" cy="136" r="14"/>
+          <circle cx="14" cy="118" r="12"/>
+        </g>
+        <path d="M0 243H520" stroke="#101d4a" stroke-width="2" stroke-dasharray="14 6"/>
+        <g transform="translate(60 0)">
+          <path d="M18 168 24 140Q30 128 52 126L112 120 146 78Q152 70 164 70L290 70Q302 70 310 78L344 118 404 126Q430 130 436 150L440 190Q440 198 430 198H20Q14 198 14 190Z" fill="#101d4a" stroke="#e8d9b8" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M16 158H438L440 190Q440 198 430 198H20Q14 198 14 190Z" fill="url(#h2)"/>
+          <path d="M158 80H214V116H136ZM226 80H284L312 116H226Z" fill="#e8d9b8"/>
+          <path d="M158 80H214V116H136ZM226 80H284L312 116H226Z" fill="url(#hk)"/>
+          <path d="M222 80V190M128 130 126 190M312 120 318 190" stroke="#e8d9b8" stroke-width="2" fill="none"/>
+          <circle cx="424" cy="146" r="9" fill="#e8d9b8"/>
+          <rect x="16" y="140" width="10" height="16" fill="#e8d9b8"/>
+          <path d="M8 190H44M404 190H446" stroke="#e8d9b8" stroke-width="6" stroke-linecap="round"/>
+          <use href="#wh" x="110" y="200"/>
+          <use href="#wh" x="350" y="200"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="obj" id="o-radio" style="left:960px;top:735px;width:310px">
+      <svg viewBox="0 0 310 210">
+        <g fill="#101d4a" stroke="#e8d9b8" stroke-width="3.5" stroke-linejoin="round">
+          <path d="M230 70 L290 6" fill="none"/>
+          <rect x="10" y="60" width="290" height="140" rx="14"/>
+        </g>
+        <circle cx="84" cy="130" r="50" fill="#8fd3d1" stroke="#e8d9b8" stroke-width="3"/>
+        <g stroke="#101d4a" stroke-width="3">
+          <path d="M54 110h60M50 126h68M50 142h68M54 158h60"/>
+        </g>
+        <rect x="160" y="86" width="116" height="34" fill="#8fd3d1"/>
+        <circle cx="188" cy="164" r="14" fill="#e8d9b8"/>
+        <circle cx="242" cy="164" r="14" fill="#e8d9b8"/>
+      </svg>
+    </div>
+
+    <!-- Самолёт и лесная сцена продолжаются в следующем фрагменте -->
+    <div class="obj" id="o-plane" style="left:800px;top:100px;width:380px">
+      <svg viewBox="0 0 420 210">
+        <use href="#sp" x="0" y="98" width="36" height="76"/>
+        <use href="#sp" x="30" y="82" width="44" height="90"/>
+        <use href="#sp" x="350" y="88" width="42" height="86"/>
+        <use href="#sp" x="384" y="104" width="34" height="70"/>
+        <path d="M0 176Q90 166 200 174T420 172V210H0Z" fill="#101d4a" stroke="#e8d9b8" stroke-width="1.5"/>
+        <path d="M0 176Q90 166 200 174T420 172V210H0Z" fill="url(#hv)"/>
+        <g stroke="#101d4a" stroke-width="2.5" fill="#e8d9b8">
+          <circle cx="190" cy="98" r="12"/>
+          <circle cx="176" cy="80" r="16"/>
+          <circle cx="190" cy="58" r="19"/>
+          <circle cx="170" cy="38" r="17"/>
+          <circle cx="184" cy="16" r="14"/>
+        </g>
+        <g fill="url(#hk)">
+          <circle cx="190" cy="98" r="12"/>
+          <circle cx="176" cy="80" r="16"/>
+          <circle cx="190" cy="58" r="19"/>
+          <circle cx="170" cy="38" r="17"/>
+          <circle cx="184" cy="16" r="14"/>
+        </g>
+        <g transform="rotate(-8 210 150)" stroke="#e8d9b8" stroke-width="3" stroke-linejoin="round" fill="#101d4a">
+          <path d="M220 114 290 36 320 44 284 118Z"/>
+          <path d="M330 112 380 50 402 54 384 118Z"/>
+          <path d="M52 146Q58 116 140 112L302 110Q352 110 376 132L378 158Q352 176 302 176L128 176Q64 176 52 146Z"/>
+          <path d="M150 174 176 200 96 194 128 176Z"/>
+          <g stroke="none">
+            <path d="M220 114 290 36 320 44 284 118Z" fill="url(#h1)"/>
+            <path d="M330 112 380 50 402 54 384 118Z" fill="url(#h1)"/>
+            <path d="M54 150Q64 174 128 176L302 176Q352 176 378 158L378 150Z" fill="url(#h2)"/>
+            <path d="M150 174 176 200 96 194 128 176Z" fill="url(#h2)"/>
+            <g fill="#e8d9b8">
+              <rect x="128" y="128" width="16" height="12" rx="3"/>
+              <rect x="156" y="128" width="16" height="12" rx="3"/>
+              <rect x="184" y="128" width="16" height="12" rx="3"/>
+              <rect x="212" y="128" width="16" height="12" rx="3"/>
+              <path d="M78 126 108 122 110 140 70 142Z"/>
+            </g>
+          </g>
+          <g fill="none" stroke-linecap="round">
+            <path d="M52 146 28 118M52 146 22 160M52 146 40 182" stroke="#e8d9b8" stroke-width="6.5"/>
+            <path d="M52 146 28 118M52 146 22 160M52 146 40 182" stroke="#101d4a" stroke-width="3"/>
+          </g>
+        </g>
+        <path d="M300 186l10-6 6 8ZM340 190l8-4 4 8Z" fill="#101d4a" stroke="#e8d9b8" stroke-width="1.5"/>
+      </svg>
+    </div>
   </div>
-</section>
 
-<section id="editions">
-  <div class="eyebrow rv">02 — ИЗДАНИЯ И РЕЖИМЫ</div>
-  <h2 class="rv">Выбери свой<br>способ выжить</h2>
-  <div class="rows rv">
-    <a class="r" href="#"><h3>Стандартное издание</h3><p>Базовый доступ к игре и сценарий крушения самолёта в воде.</p><div class="pr">599 грн</div><span class="rb">→</span></a>
-    <a class="r" href="#"><h3>Ultimate Edition</h3><p>Расширенный ассортимент кастома: диски до 17", шины до 45", обвесы и салон, плюс сценарий падения самолёта на пляж.</p><div class="pr">799 грн</div><span class="rb">→</span></a>
-    <a class="r" href="#"><h3>Режимы сложности</h3><p>Лёгкий: 3 самовозрождения без потери лута в соло, подъём друга в команде. Средний: 1 самовозрождение с потерей лута в соло, медпункт для друга. Хардкор и Кошмар: без возрождений. Плюс Кастом.</p><div class="pr">5 режимов</div><span class="rb">→</span></a>
-    <a class="r" href="#"><h3>Достижения</h3><p>250+ уникальных достижений с общим зачётом на команду и сессию. В Лёгком и Кастомном режимах доступны только 4 ознакомительных.</p><div class="pr">250+</div><span class="rb">→</span></a>
+  <!-- Здесь в исходнике находятся 4 изображения Base64 для значков -->
+  <div class="bw">
+    <div class="badges">
+      <!-- Steam badge -->
+      <!-- Discord badge -->
+      <!-- YouTube badge -->
+      <!-- Concept-art badge -->
+    </div>
   </div>
-</section>
 
-<section id="systems">
-  <div class="eyebrow rv">03 — КАК УСТРОЕНА РАЗРАБОТКА</div>
-  <h2 class="rv">Железо, ветер,<br>звук и люди</h2>
-  <div class="cols rv">
-    <div class="col"><div class="num">01</div><h3>Физика и железо</h3><p>Реалистичная логика авто. Урон по скорости: 500 глушит мотор, 1000 даёт тяжёлые повреждения при целой подвеске. Переборка мотора и КПП, толкач и переход в автобус.</p></div>
-    <div class="col"><div class="num">02</div><h3>Мир и среда</h3><p>Ветер, аэродинамика, дождь, сцепление дрифт-шин, слух и нюх ИИ. Разрушения через Chaos / Geometry Collection.</p></div>
-    <div class="col"><div class="num">03</div><h3>Атмосфера и звук</h3><p>Радио в салоне с грустной лесной музыкой без авторских прав через MetaSounds. Динамика звука при открытии двери и окна, расход АКБ.</p></div>
-    <div class="col"><div class="num">04</div><h3>Мультиплеер до 32</h3><p>Общие сессии, лимит 16 машин, кооператив и общие достижения на всех участников.</p></div>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#studio" data-open="studio">
+      <svg viewBox="0 0 44 47" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round">
+        <path d="M23 25.5c-1.6 1.2-4.2.2-4.2-2.2 0-3.3 3.9-4.9 6.7-3.1 3.9 2.5 3.3 8.6-.6 10.8-5.2 3-11.6-.6-12.3-6.4-.9-7.1 5.4-12.6 12.4-12 8.6.7 13.5 9.6 11.1 17.6-2.9 9.6-14.6 13.5-23.2 8.7C4.5 34.6 1.6 25.1 5.6 16.9 9 9.8 16.4 5.4 24.2 5.2"/>
+      </svg>
+      <span>DEADWOOD LABS</span>
+    </a>
+
+    <div class="links">
+      <a href="#garage" data-open="garage">GARAGE</a>
+      <a href="#editions" data-open="editions">EDITIONS</a>
+      <a href="#systems" data-open="systems">SYSTEMS</a>
+      <a href="#devlog" data-open="devlog">DEVLOG</a>
+      <a href="#studio" data-open="studio">STUDIO</a>
+    </div>
+  </nav>
+
+  <div class="ring"></div>
+</div>
+
+<button class="snd" id="snd" type="button" aria-pressed="false">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+    <path d="M3 9v6h4l5 4V5L7 9Z"/>
+    <path class="wv" d="M16 8q3 4 0 8M19 5q6 7 0 14" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <span>SOUND: OFF</span>
+</button>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="pn">
+    <button class="x" type="button" aria-label="Close">&#10005;</button>
+    <div id="pc"></div>
   </div>
-</section>
-<span id="about"></span>
-</main>
+</div>
 
-<footer>
-  <div class="fi">
-    <h2 class="rv">Хочешь следить за разработкой?</h2>
-    <p class="rv">Дневники, тесты физики и новости о релизе мы публикуем первыми в наших каналах.</p>
-    <div class="row rv"><a class="btn" href="https://t.me/Deadwood_Labs" target="_blank" rel="noopener">Telegram</a><a class="btn ghost" href="https://www.youtube.com/@MORIANCH" target="_blank" rel="noopener">YouTube</a><a class="btn ghost" href="mailto:grabijcukmaksim223@gmail.com">Обратная связь</a></div>
-    <div class="copy"><span>© 2026 Deadwood Labs</span><a href="mailto:grabijcukmaksim223@gmail.com">grabijcukmaksim223@gmail.com</a></div>
+<template id="t-studio">
+  <h2>DEADWOOD LABS — STUDIO OVERVIEW</h2>
+  <p>Deadwood Labs is an independent game development collective built around a clear vision: raw northern atmosphere, deep mechanical systems, and uncompromising technical craft on Unreal Engine 5.9. Our flagship project, Skyward Exodus, combines harsh taiga survival, a crashed aircraft, dynamic climate and physics, and a 16-vehicle garage with Stage 1–4 tuning, drift handling, Chaos destruction, and 250+ shared achievements.</p>
+
+  <h3>HOW THE STUDIO WORKS (MAKS · GEMINI · CLAUDE)</h3>
+  <p>Deadwood Labs operates as a tight three-part creative and technical unit where human direction meets AI engineering and design systems:</p>
+
+  <ul class="t">
+    <li><b>Maks — Creative Director, Vision &amp; Playtester:</b> Sets the direction, world identity, vehicle feel, and gameplay standards. Tests builds hands-on, spots every visual or mechanical flaw early, shapes the garage and survival loop, and drives the project forward from concept to release.</li>
+    <li><b>Gemini — Systems Architect, Technical &amp; Web Collaborator:</b> Turns ideas into structured technical plans, interactive web prototypes, WebGL/shader and layout architecture, mechanics breakdowns, and clear documentation. Helps structure complex features and iterate quickly across design and web presentation.</li>
+    <li><b>Claude — Code &amp; Implementation Partner:</b> Builds, refactors, and wires up code, interactive components, scripts, and prototypes. Translates specifications into working implementations, fixes edge cases, and accelerates rapid iteration cycles.</li>
+  </ul>
+
+  <h3>OUR PHILOSOPHY</h3>
+  <p>We care about weight, responsiveness, and atmosphere rather than empty padding. Every mechanic—from stripping a bare chassis down to building a Stage 4 drift or utility rig in a northern forest—is designed to feel tactile, risky, and rewarding.</p>
+</template>
+
+<template id="t-editions">
+  <h2>EDITIONS</h2>
+  <p>Two ways into Skyward Exodus.</p>
+
+  <div class="ed">
+    <div class="edc">
+      <h3>Standard Edition</h3>
+      <div class="price">599 ₴</div>
+      <ul class="chk">
+        <li>Base game access</li>
+        <li>Plane crash in the water scenario</li>
+        <li>Full 16-vehicle garage and Stage 1–4 tuning</li>
+        <li>Up to 32-player co-op and 250+ achievements</li>
+      </ul>
+      <button class="bt" type="button">Wishlist · soon</button>
+    </div>
+
+    <div class="edc fd">
+      <h3>Deluxe / Founder's Edition</h3>
+      <div class="price">799 ₴</div>
+      <ul class="chk">
+        <li>Everything in Standard</li>
+        <li>Early access to closed tests</li>
+        <li>Original soundtrack</li>
+        <li>Unique liveries and body kits for the garage</li>
+        <li>Extended customization: rims up to 17", tires up to 45"</li>
+        <li>Plane crash on the beach scenario</li>
+      </ul>
+      <button class="bt" type="button">Pre-order · soon</button>
+    </div>
   </div>
-</footer>
+  <p class="note">Store pages are not live yet, so the buttons are placeholders.</p>
+</template>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<template id="t-garage">
+  <h2>GARAGE</h2>
+  <p>16 drivable vehicles: the Zhiguli, the "kopeika", the VAZ-2114, the Niva, the Volga and a custom Soviet-style bus conversion. Every one can be stripped to a bare chassis and rebuilt through five tuning stages.</p>
+
+  <!-- В исходнике здесь встроена Base64-концепт-картинка автомобиля -->
+
+  <div class="stg" role="tablist">
+    <button type="button" role="tab">Stock</button>
+    <button type="button" role="tab">Stage 1</button>
+    <button type="button" role="tab">Stage 2</button>
+    <button type="button" role="tab">Stage 3</button>
+    <button type="button" role="tab">Stage 4</button>
+  </div>
+
+  <div class="st">
+    <div class="sr" data-k="hp"><span>Power</span><i><b></b></i><em></em></div>
+    <div class="sr" data-k="gr"><span>Grip</span><i><b></b></i><em></em></div>
+    <div class="sr" data-k="fu"><span>Fuel use</span><i><b></b></i><em></em></div>
+    <div class="sr" data-k="kg"><span>Weight</span><i><b></b></i><em></em></div>
+  </div>
+
+  <p class="gd"></p>
+  <p class="note">Numbers are illustrative placeholders, not final game values.</p>
+</template>
+
+<template id="t-systems">
+  <h2>SYSTEMS</h2>
+  <p>Key mechanics running on Unreal Engine 5.9.</p>
+
+  <div class="sys">
+    <div class="sc">
+      <h3>Weather &amp; Climate</h3>
+      <p>Dynamic weather and the harsh climate of the northern taiga: wind, rain and fog change grip, visibility and how engines and smoke behave.</p>
+    </div>
+    <div class="sc">
+      <h3>Chaos Destruction</h3>
+      <p>Houses can be dismantled through Chaos / Geometry Collection. Vehicles take speed-based damage: around 500 stalls the engine, around 1000 means heavy damage.</p>
+    </div>
+    <div class="sc">
+      <h3>Battery &amp; Maintenance</h3>
+      <p>Radio, doors and windows drain the battery. Engines and gearboxes can be rebuilt, and stuck cars need a push start.</p>
+    </div>
+    <div class="sc">
+      <h3>Co-op &amp; Achievements</h3>
+      <p>Shared sessions for up to 32 players with a 16-vehicle cap, and 250+ achievements counted for the whole squad.</p>
+    </div>
+  </div>
+</template>
+
+<template id="t-devlog">
+  <h2>DEVLOG</h2>
+  <p>Development updates, newest first.</p>
+
+  <div class="dl">
+    <div class="dh">
+      <span class="vr">v0.3</span>
+      <b>Optimization for UE 5.9</b>
+      <span class="chip">PLANNED</span>
+    </div>
+    <div class="pb"><i style="width:8%"></i></div>
+    <p>Profiling and frame-time budgets for the forest, weather and destruction systems.</p>
+  </div>
+
+  <div class="dl">
+    <div class="dh">
+      <span class="vr">v0.2</span>
+      <b>Vehicle assembly</b>
+      <span class="chip run">IN PROGRESS</span>
+    </div>
+    <div class="pb"><i style="width:55%"></i></div>
+    <p>Stripping a chassis, rebuilding the engine and gearbox, Stage 1–4 parts and the bus conversion.</p>
+  </div>
+
+  <div class="dl">
+    <div class="dh">
+      <span class="vr">v0.1</span>
+      <b>Drift physics</b>
+      <span class="chip run">IN PROGRESS</span>
+    </div>
+    <div class="pb"><i style="width:80%"></i></div>
+    <p>Tire grip model, drift tires, 3D smoke and speed-based damage.</p>
+  </div>
+
+  <p class="note">Statuses are placeholders. Update them as the build moves.</p>
+</template>
 <script>
 (function(){
-var cv=document.getElementById('g'),hc=document.getElementById('hc');
-var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var R;try{R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'})}catch(e){return}
-R.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
-var S=new THREE.Scene(),FOG=0x0f1d1a;
-var C=new THREE.PerspectiveCamera(55,1,.1,80);
-var N=innerWidth<700?16000:42000;
-var pg=new THREE.PlaneGeometry(1,1,1,4);pg.translate(0,.5,0);
-var ig=new THREE.InstancedBufferGeometry();ig.index=pg.index;ig.setAttribute('position',pg.attributes.position);
-var a=new Float32Array(N*4),r=new Float32Array(N);
-for(var i=0;i<N;i++){a[i*4]=(Math.random()-.5)*46;a[i*4+1]=5.5-Math.pow(Math.random(),.8)*32;a[i*4+2]=.8+Math.random()*.9;a[i*4+3]=Math.random()*6.28;r[i]=Math.random()}
-ig.setAttribute('iA',new THREE.InstancedBufferAttribute(a,4));ig.setAttribute('iR',new THREE.InstancedBufferAttribute(r,1));ig.instanceCount=N;
-var U={uT:{value:0},uM:{value:new THREE.Vector2(99,99)},uM2:{value:new THREE.Vector2(99,99)},uS:{value:0},uF:{value:new THREE.Color(FOG)}};
-var mat=new THREE.ShaderMaterial({uniforms:U,side:THREE.DoubleSide,
-vertexShader:'attribute vec4 iA;attribute float iR;uniform float uT,uS;uniform vec2 uM,uM2;varying float vH,vR,vD;'+
-'void main(){float h=position.y;vec3 p=position;float dz=max(0.,-(modelViewMatrix*vec4(iA.x,0.,iA.y,1.)).z);p.x*=(1.0-h*.93*(1.-min(dz*.02,.5)))*.05*(.7+iR*.7)*(1.+dz*.07);p.y*=iA.z;'+
-'float th=iR*.7;float vis=uS<=th?1.:max(0.,1.-(uS-th)*4.);p.y*=vis;'+
-'float c=cos(iA.w),s=sin(iA.w);p.xz=vec2(c*p.x-s*p.z,s*p.x+c*p.z);'+
-'vec2 b=iA.xy;float g=pow(max(0.,sin(b.x*.22-uT*1.1+b.y*.09)),3.);'+
-'float w=sin(uT*1.2+b.x*.7+b.y*.5+iR*6.)*.1+g*.5+.12+uS*(.6+iR)*3.;'+
-'vec2 d1=b-uM,d2=b-uM2;float f1=smoothstep(3.2,0.,length(d1)),f2=smoothstep(4.,0.,length(d2))*.6;'+
-'vec2 push=normalize(d1+.001)*f1*1.3+normalize(d2+.001)*f2*1.1;'+
-'float bend=h*h*iA.z;vec2 off=(vec2(1.,.3)*w+push)*bend;p.xz+=off;p.y-=length(off)*h*.5;'+
-'vec4 mv=modelViewMatrix*vec4(b.x+p.x,p.y,b.y+p.z,1.);vH=h;vR=iR;vD=length(mv.xyz);gl_Position=projectionMatrix*mv;}',
-fragmentShader:'uniform vec3 uF;varying float vH,vR,vD;'+
-'void main(){vec3 base=vec3(.03,.09,.07),tip=vec3(.30,.55,.46);vec3 c=mix(base,tip,pow(vH,1.3));c*=.82+vR*.36;c+=vec3(.06,.1,.12)*vH*vH;'+
-'c=mix(c,uF,smoothstep(8.,42.,vD));gl_FragColor=vec4(c,1.);}'});
-var m=new THREE.Mesh(ig,mat);m.frustumCulled=false;S.add(m);
-var gr=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshBasicMaterial({color:0x040b0a}));gr.rotation.x=-Math.PI/2;gr.position.y=-.02;S.add(gr);
-S.fog=new THREE.Fog(FOG,10,44);
-var pm=new THREE.MeshBasicMaterial({color:0x061110});
-for(var k=0;k<70;k++){var hh=5+Math.random()*7,cn=new THREE.Mesh(new THREE.ConeGeometry(1+Math.random()*.9,hh,6),pm);cn.position.set((Math.random()-.5)*70,hh/2,-34-Math.random()*8);S.add(cn)}
-var ray=new THREE.Raycaster(),pl=new THREE.Plane(new THREE.Vector3(0,1,0),-.5),v=new THREE.Vector2(),hit=new THREE.Vector3();
-var nx=0,ny=0,has=false,sp=0,st=0,done=false,t=0,mx=99,mz=99,m2x=99,m2z=99,last=performance.now(),cxp=0;
-function size(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
-function mv(e){var p=e.touches?e.touches[0]:e;nx=p.clientX/innerWidth*2-1;ny=-(p.clientY/innerHeight)*2+1;has=true}
-addEventListener('pointermove',mv,{passive:true});
-addEventListener('pointerleave',function(){has=false});
-addEventListener('resize',size);size();
-function frame(now){
-requestAnimationFrame(frame);
-now=now||performance.now();var dt=Math.min(.05,(now-last)/1000);last=now;var k=function(r){return 1-Math.exp(-r*dt)};
-st=Math.min(1.1,scrollY/(innerHeight*.85));sp+=(st-sp)*k(9);
-hc.style.opacity=Math.max(0,1-sp*1.6);hc.style.transform='translateY('+(-sp*60)+'px)';
-if(sp>.995&&st>=1){if(!done){R.clear();done=true}return}
-done=false;t+=reduce?0:dt;
-var tx=99,tz=99;
-if(has){v.set(nx,ny);ray.setFromCamera(v,C);if(ray.ray.intersectPlane(pl,hit)){tx=hit.x;tz=hit.z}}
-if(tx>90){mx=m2x=99;mz=m2z=99}else{if(mx>90){mx=m2x=tx;mz=m2z=tz}mx+=(tx-mx)*k(18);mz+=(tz-mz)*k(18);m2x+=(tx-m2x)*k(6);m2z+=(tz-m2z)*k(6)}
-U.uM.value.set(mx,mz);U.uM2.value.set(m2x,m2z);U.uT.value=t;U.uS.value=sp;
-cxp+=((has?nx*.8:0)-cxp)*k(1.8);C.position.set(cxp+Math.sin(t*.25)*.2,3.6,7.5);C.lookAt(0,1.2,-10);
-R.render(S,C);
+var $=function(q){return document.querySelector(q)},hero=$('#hero'),cv=$('#gl'),h1=$('#h1'),l1=$('.l1'),l2=$('.l2'),tg=$('.tag'),cap=$('.cap'),ring=$('.ring'),root=document.documentElement;
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+var ex=[];
+for(var i=1;i<=22;i++)ex.push(
+  -.0028*i+'em '+.0088*i+'em var(--ink)',
+  (-.0028*i-.03)+'em '+.0088*i+'em var(--ink)',
+  (-.0028*i+.03)+'em '+(.0088*i+.01)+'em var(--ink)'
+);
+l1.style.textShadow=l2.style.textShadow=ex.join(',');
+
+var gl=cv.getContext('webgl2',{premultipliedAlpha:true,alpha:true,antialias:false});
+if(!gl){cv.style.display='none';h1.classList.remove('pre');}
+
+var V={s:1,ox:0,oy:0,w:1,h:1,dpr:1,port:false,sT:0.75},P=[],last=null,pressed=false,dirty=1,raf=0,t0=performance.now(),introEnd=0;
+
+function E(tau,D){
+  var d=1-Math.exp(-D/tau);
+  return function(t){
+    t=Math.min(Math.max(t,0),D);
+    return(1-Math.exp(-t/tau))/d
+  }
 }
-frame();
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
-document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+var cl=function(v,a,b){return Math.min(b,Math.max(a,v))};
+
+/* ---------- GL ---------- */
+var pT,pF,vT,vF,fbo,ftex,ftw=0,fth=0,btex,xtex,ibuf,fl=false,TK=1,U={};
+
+function prog(vs,fs){
+  var p=gl.createProgram();
+  [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].forEach(function(a){
+    var s=gl.createShader(a[0]);
+    gl.shaderSource(s,'#version 300 es\nprecision highp float;\n'+a[1]);
+    gl.compileShader(s);
+    gl.attachShader(p,s)
+  });
+  gl.linkProgram(p);
+  return p
+}
+
+function tex(){
+  var t=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  return t
+}
+
+function setupGL(){
+  fl=!!gl.getExtension('EXT_color_buffer_float');
+  TK=fl?1:.25;
+
+  pT=prog(
+    'layout(location=0)in vec2 q;layout(location=1)in vec3 ip;uniform vec2 uVp;uniform float uS,uK;uniform vec2 uO;out vec2 vd;out float vw;void main(){vec2 c=ip.xy+q*153.6;vec2 px=c*uS+uO;gl_Position=vec4(px.x/uVp.x*2.-1.,1.-px.y/uVp.y*2.,0.,1.);vd=q*2.4;vw=ip.z*uK;}',
+    'in vec2 vd;in float vw;out vec4 o;void main(){o=vec4(vw*exp(-dot(vd,vd)),0.,0.,1.);}'
+  );
+
+  pF=prog(
+    'layout(location=0)in vec2 q;void main(){gl_Position=vec4(q,0.,1.);}',
+    'uniform sampler2D uB,uT,uX;uniform vec2 uRes,uO,uO1,uO2;uniform float uDpr,uS,uTK,uTL;out vec4 o;'+
+    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+
+    'void main(){vec2 css=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uDpr;vec2 cc=(css-uO)/uS;vec2 sz=vec2(1440.,968.);'+
+    'vec2 ct=uTL>0.?css/uTL:cc;'+
+    'float f=texture(uB,ct/sz).r+texture(uB,(cc-uO1)/sz).g+texture(uB,(cc-uO2)/sz).b+texture(uT,gl_FragCoord.xy/uRes).r*uTK;'+
+    'float aa=max(fwidth(f)*.75,.001);float a=smoothstep(.5-aa,.5+aa,f);'+
+    'vec3 ink=vec3(.0627,.1137,.2902),sand=vec3(.9098,.851,.7216);vec3 c=ink;'+
+    'vec2 cell=floor(cc/22.);float hh=h(cell);if(hh>.8){vec2 pos=(cell+.2+.6*vec2(h(cell+7.),h(cell+13.)))*22.;float d=length(cc-pos)*uS*uDpr;float r=mix(.55,1.5,hh)*uS*uDpr+.35*uDpr;c=mix(c,sand,(1.-smoothstep(r-.9*uDpr,r,d))*mix(.45,1.,hh));}'+
+    'c=mix(c,sand,texture(uX,gl_FragCoord.xy/uRes).a);o=vec4(c*a,a);}'
+  );
+
+  var qb=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,qb);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+
+  ibuf=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,ibuf);
+  gl.bufferData(gl.ARRAY_BUFFER,1400*12,gl.DYNAMIC_DRAW);
+
+  vF=gl.createVertexArray();
+  gl.bindVertexArray(vF);
+  gl.bindBuffer(gl.ARRAY_BUFFER,qb);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+
+  vT=gl.createVertexArray();
+  gl.bindVertexArray(vT);
+  gl.bindBuffer(gl.ARRAY_BUFFER,qb);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+
+  gl.bindBuffer(gl.ARRAY_BUFFER,ibuf);
+  gl.enableVertexAttribArray(1);
+  gl.vertexAttribPointer(1,3,gl.FLOAT,false,0,0);
+  gl.vertexAttribDivisor(1,1);
+
+  fbo=gl.createFramebuffer();
+  ftex=tex();
+  btex=tex();
+  xtex=tex();
+
+  /* blob field texture 1024x680 */
+  var b=document.createElement('canvas');
+  b.width=1024;
+  b.height=680;
+  var x=b.getContext('2d');
+  x.fillStyle='#000';
+  x.fillRect(0,0,1024,680);
+  x.globalCompositeOperation='lighter';
+
+  if('filter' in x)x.filter='blur(9px)';
+
+  function bl(col,arr){
+    x.fillStyle=col;
+    arr.forEach(function(c){
+      x.beginPath();
+      x.ellipse(c[0],c[1],c[2],c[3]||c[2],0,0,6.2832);
+      x.fill()
+    })
+  }
+
+  bl('#f00',[[-30,-30,300,170],[140,95,85],[250,60,60],[60,170,70]]);
+  bl('#0f0',[[-10,700,190],[130,650,100],[60,520,85],[200,690,60]]);
+  bl('#00f',[[1040,700,230],[880,660,110],[950,520,100],[790,700,60]]);
+
+  gl.bindTexture(gl.TEXTURE_2D,btex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,b);
+
+  ['uVp','uS','uK','uO'].forEach(function(n){
+    U['T'+n]=gl.getUniformLocation(pT,n)
+  });
+
+  ['uB','uT','uX','uRes','uO','uO1','uO2','uDpr','uS','uTK','uTL'].forEach(function(n){
+    U[n]=gl.getUniformLocation(pF,n)
+  });
+}
+
+function drawText(){
+  var w=V.w,hh=V.h,c=document.createElement('canvas');
+  c.width=w*V.dpr;
+  c.height=hh*V.dpr;
+  var x=c.getContext('2d');
+  x.scale(V.dpr,V.dpr);
+  x.fillStyle='#fff';
+
+  var r1=l1.getBoundingClientRect(),r2=l2.getBoundingClientRect(),rt=tg.getBoundingClientRect();
+  var A='Secret: What lies beyond',B='the treeline at night?',fs=.56*r1.height;
+
+  x.font='500 '+fs+'px Rubik,sans-serif';
+
+  if(V.port){
+    var m=x.measureText(A.length>B.length?A:B).width/fs;
+    fs=Math.min(fs*1.25,(w-44)/m)
+  }
+
+  x.font='500 '+fs+'px Rubik,sans-serif';
+  x.textBaseline='middle';
+
+  var cy=r1.top+.32*(r2.bottom-r1.top),lx=r1.left+.02*r1.height;
+  x.fillText(A,lx,cy-.56*fs);
+  x.fillText(B,lx,cy+.56*fs);
+
+  var bf=1.04*parseFloat(getComputedStyle(tg).fontSize)*(V.port?1:V.s);
+  x.font='500 '+bf+'px Rubik,sans-serif';
+  x.textBaseline='top';
+
+  var T='Stage 1–4 engines, drift physics and GPU smoke across 16 drivable vehicles and a custom bus. Dynamic weather, Chaos destruction, battery drain and 250+ shared squad achievements up to 32 players.',L;
+
+  if(V.port){
+    L=[];
+    var ws=T.split(' '),cur='',mw=rt.width;
+    ws.forEach(function(wd){
+      var t2=cur?cur+' '+wd:wd;
+      if(x.measureText(t2).width>mw&&cur){
+        L.push(cur);
+        cur=wd
+      }else cur=t2
+    });
+    L.push(cur)
+  }else{
+    L=[
+      'Stage 1–4 engines, drift physics and GPU smoke',
+      'across 16 drivable vehicles and a custom bus.',
+      'Dynamic weather, Chaos destruction, battery drain',
+      'and 250+ shared squad achievements up to 32 players.'
+    ];
+  }
+
+  L.forEach(function(s,i){
+    x.fillText(s,rt.left,rt.top+i*1.5*bf)
+  });
+
+  gl.bindTexture(gl.TEXTURE_2D,xtex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+}
+
+function sizeFBO(){
+  var w=Math.max(1,cv.width>>2),h=Math.max(1,cv.height>>2);
+  if(w==ftw&&h==fth)return;
+  ftw=w;
+  fth=h;
+
+  gl.bindTexture(gl.TEXTURE_2D,ftex);
+  gl.texImage2D(gl.TEXTURE_2D,0,fl?gl.RGBA16F:gl.RGBA8,w,h,0,gl.RGBA,fl?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,ftex,0);
+}
+
+/* ---------- layout ---------- */
+function layout(){
+  var vw=innerWidth,vh=innerHeight,s,ox,oy,n;
+  V.w=vw;
+  V.h=vh;
+  V.dpr=Math.min(window.devicePixelRatio||1,2);
+
+  V.port=vw<820||vh>vw*1.05;
+  root.classList.toggle('p',V.port);
+
+  if(!V.port){
+    s=Math.max(vw/1440*.88,vh/968);
+    ox=(vw-1440*s)/2;
+    oy=Math.min(0,vh-968*s)*.3;
+    n=s
+  }else{
+    n=cl(vw/760,.62,1);
+    V.sT=Math.min(.75,vw*.6/411);
+    hero.style.setProperty('--pt',(222*V.sT+14)+'px');
+    hero.style.setProperty('--n',n);
+
+    var ab=cap.getBoundingClientRect().bottom;
+    s=Math.min(Math.max(vh-ab-8,.4*vh)/885,vw*2.2/1440);
+    ox=Math.min(0,Math.max(vw-1440*s,vw/2-864*s));
+    oy=vh-968*s
+  }
+
+  V.s=s;
+  V.ox=ox;
+  V.oy=oy;
+
+  var st=hero.style;
+  st.setProperty('--s',s);
+  st.setProperty('--ox',ox+'px');
+  st.setProperty('--oy',oy+'px');
+  st.setProperty('--n',n);
+  st.setProperty('--ring',Math.max(46,70*s)+'px');
+
+  if(gl){
+    cv.width=Math.round(vw*V.dpr);
+    cv.height=Math.round(vh*V.dpr);
+    sizeFBO();
+    drawText();
+    dirty=1;
+    kick()
+  }
+}
+  /* ---------- render ---------- */
+function render(now){
+  var te=(now-t0-150)/1000,o1=[0,0],o2=[0,0];
+
+  if(!RM&&te<3.8){
+    var a=E(1.3,3.6)(te),b=E(.4,1.3)(te);
+    o1=[13*(1-a),-43*(1-a)];
+    o2=[0,-19*(1-b)]
+  }
+
+  var n=0,buf=new Float32Array(Math.max(3,P.length*3));
+
+  while(P.length&&(now-P[0].t)/1000>4.65)P.shift();
+
+  P.forEach(function(p){
+    var g=(now-p.t)/1000,k=g<.35?1-Math.pow(1-g/.35,3):1;
+    if(g>4){
+      var u=Math.min(1,(g-4)/.6);
+      k*=1-u*u*(3-2*u)
+    }
+    buf[n*3]=p.x;
+    buf[n*3+1]=p.y;
+    buf[n*3+2]=p.w*k;
+    n++
+  });
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);
+  gl.viewport(0,0,ftw,fth);
+  gl.clearColor(0,0,0,0);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+
+  if(n){
+    gl.useProgram(pT);
+    gl.bindVertexArray(vT);
+    gl.bindBuffer(gl.ARRAY_BUFFER,ibuf);
+    gl.bufferSubData(gl.ARRAY_BUFFER,0,buf,0,n*3);
+    gl.uniform2f(U.TuVp,V.w,V.h);
+    gl.uniform1f(U.TuS,V.s);
+    gl.uniform1f(U.TuK,TK);
+    gl.uniform2f(U.TuO,V.ox,V.oy);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE,gl.ONE);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n);
+    gl.disable(gl.BLEND)
+  }
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  gl.viewport(0,0,cv.width,cv.height);
+  gl.clearColor(0,0,0,0);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+
+  gl.useProgram(pF);
+  gl.bindVertexArray(vF);
+
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D,btex);
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D,ftex);
+  gl.activeTexture(gl.TEXTURE2);
+  gl.bindTexture(gl.TEXTURE_2D,xtex);
+
+  gl.uniform1i(U.uB,0);
+  gl.uniform1i(U.uT,1);
+  gl.uniform1i(U.uX,2);
+  gl.uniform2f(U.uRes,cv.width,cv.height);
+  gl.uniform2f(U.uO,V.port?V.ox:V.ox,V.oy);
+  gl.uniform2f(U.uO1,o1[0],o1[1]);
+  gl.uniform2f(U.uO2,o2[0],o2[1]);
+  gl.uniform1f(U.uDpr,V.dpr);
+  gl.uniform1f(U.uS,V.s);
+  gl.uniform1f(U.uTK,fl?1:4);
+  gl.uniform1f(U.uTL,V.port?V.sT:0);
+
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  return n>0||(!RM&&te<3.8);
+}
+
+function tick(now){
+  raf=0;
+  if(!gl)return;
+  if(render(now)||dirty){
+    dirty=0;
+    kick()
+  }
+}
+
+function kick(){
+  if(!raf)raf=requestAnimationFrame(tick)
+}
+
+/* ---------- pointer ---------- */
+function toC(e){
+  return[(e.clientX-V.ox)/V.s,(e.clientY-V.oy)/V.s]
+}
+
+function add(x,y,w){
+  if(window.__penS)window.__penS();
+  P.push({x:x,y:y,w:w,t:performance.now()});
+  if(P.length>1400)P.shift()
+}
+
+hero.addEventListener('pointermove',function(e){
+  ring.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
+  ring.style.opacity=1;
+
+  if(!gl||RM)return;
+  if(e.pointerType!=='mouse'&&!pressed)return;
+
+  var c=toC(e);
+
+  if(!last){
+    add(c[0],c[1],1);
+    last=c
+  }else{
+    var dx=c[0]-last[0],dy=c[1]-last[1],d=Math.hypot(dx,dy);
+    if(d>=16){
+      var m=Math.floor(d/16);
+      for(var i=1;i<=m;i++)
+        add(last[0]+dx/d*16*i,last[1]+dy/d*16*i,.31);
+      last=[last[0]+dx/d*16*m,last[1]+dy/d*16*m]
+    }
+  }
+  kick();
+});
+
+hero.addEventListener('pointerdown',function(e){
+  pressed=true;
+  last=null
+});
+
+addEventListener('pointerup',function(e){
+  pressed=false;
+  last=null;
+  if(e.pointerType!=='mouse')ring.style.opacity=0
+});
+
+hero.addEventListener('pointerleave',function(){
+  last=null;
+  ring.style.opacity=0
+});
+
+document.querySelectorAll('.bd').forEach(function(a){
+  a.addEventListener('pointerdown',function(e){e.stopPropagation()});
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var o=a._o||(a._o=a.dataset.tip);
+    a.dataset.tip='No game page yet — stay tuned';
+    a.classList.add('on');
+    clearTimeout(a._t);
+    a._t=setTimeout(function(){
+      a.dataset.tip=o;
+      a.classList.remove('on')
+    },1800)
+  })
+});
+
+var ov=$('#ov'),pn=ov.querySelector('.pn'),xb=ov.querySelector('.x'),pc=$('#pc'),opener=null;
+
+var GS=[
+  {n:'Stock',hp:68,gr:100,fu:9,kg:1050,d:'Factory engine, worn stock tires and soft suspension. Honest, slow and easy to break.'},
+  {n:'Stage 1',hp:82,gr:108,fu:9.8,kg:1040,d:'Free-flow air filter, open exhaust and a basic carburetor and ignition tune.'},
+  {n:'Stage 2',hp:105,gr:118,fu:11.2,kg:1015,d:'Ported head, sport camshaft, stiffer springs and sport tires.'},
+  {n:'Stage 3',hp:138,gr:131,fu:13.5,kg:985,d:'Turbo kit, limited-slip differential, upgraded brakes and stripped interior.'},
+  {n:'Stage 4',hp:185,gr:148,fu:17,kg:940,d:'Fully built engine, drift gearbox, coilovers, wide wheels up to 17 inch with 45 profile tires and a roll cage. Maximum 3D smoke.'}
+];
+
+function bindGarage(){
+  var B=pc.querySelectorAll('.stg button'),T=pc.querySelectorAll('.sr');
+
+  function set(i){
+    var g=GS[i],v={
+      hp:[g.hp,g.hp/200,' hp'],
+      gr:[g.gr,g.gr/160,' %'],
+      fu:[g.fu.toFixed(1),g.fu/20,' L/100km'],
+      kg:[g.kg,g.kg/1100,' kg']
+    };
+
+    B.forEach(function(b,j){
+      b.classList.toggle('on',j===i);
+      b.setAttribute('aria-selected',j===i)
+    });
+
+    T.forEach(function(r){
+      var k=r.dataset.k;
+      r.querySelector('b').style.width=(v[k][1]*100)+'%';
+      r.querySelector('em').textContent=v[k][0]+v[k][2]
+    });
+
+    pc.querySelector('.gd').innerHTML='<b>'+g.n+':</b> '+g.d
+  }
+
+  B.forEach(function(b,i){
+    b.addEventListener('click',function(){set(i)})
+  });
+
+  set(0)
+}
+
+function bindEd(){
+  pc.querySelectorAll('.bt').forEach(function(b){
+    var o=b.textContent;
+    b.addEventListener('click',function(){
+      b.textContent='No store page yet — stay tuned';
+      clearTimeout(b._t);
+      b._t=setTimeout(function(){b.textContent=o},1800)
+    })
+  })
+}
+
+function openOv(e){
+  e.preventDefault();
+  opener=e.currentTarget;
+  var k=opener.dataset.open||'studio';
+  pc.innerHTML=$('#t-'+k).innerHTML;
+  ov.setAttribute('aria-label',pc.querySelector('h2').textContent);
+
+  if(k==='garage')bindGarage();
+  if(k==='editions')bindEd();
+
+  ov.classList.add('show');
+  ov.setAttribute('aria-hidden','false');
+  pn.scrollTop=0;
+  xb.focus({preventScroll:true})
+}
+
+function closeOv(){
+  ov.classList.remove('show');
+  ov.setAttribute('aria-hidden','true');
+  if(opener)opener.focus({preventScroll:true})
+}
+
+document.querySelectorAll('[data-open]').forEach(function(a){
+  a.addEventListener('click',openOv)
+});
+
+xb.addEventListener('click',closeOv);
+
+ov.addEventListener('click',function(e){
+  if(e.target===ov)closeOv()
+});
+
+addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&ov.classList.contains('show'))closeOv()
+});
+
+/* ---------- sound (off by default) ---------- */
+var snd={on:false,ctx:null,m:null,pen:null},sb=$('#snd');
+
+function initAudio(){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return false;
+
+  var c=snd.ctx=new AC(),n=c.sampleRate*4;
+  var nb=c.createBuffer(1,n,c.sampleRate),wb=c.createBuffer(1,n,c.sampleRate);
+  var d=nb.getChannelData(0),w=wb.getChannelData(0),b0=0;
+
+  for(var i=0;i<n;i++){
+    var r=Math.random()*2-1;
+    w[i]=r;
+    b0=(b0+.02*r)/1.02;
+    d[i]=b0*3.5
+  }
+
+  function src(bf){
+    var s=c.createBufferSource();
+    s.buffer=bf;
+    s.loop=true;
+    s.start(0);
+    return s
+  }
+
+  function flt(t,f,q){
+    var x=c.createBiquadFilter();
+    x.type=t;
+    x.frequency.value=f;
+    if(q)x.Q.value=q;
+    return x
+  }
+
+  var m=snd.m=c.createGain();
+  m.gain.value=0;
+  m.connect(c.destination);
+
+  var g1=c.createGain();
+  g1.gain.value=.5;
+  src(nb).connect(flt('lowpass',380)).connect(g1);
+  g1.connect(m);
+
+  var f2=flt('bandpass',700,.7),g2=c.createGain();
+  g2.gain.value=.22;
+  src(nb).connect(f2);
+  f2.connect(g2);
+  g2.connect(m);
+
+  var l=c.createOscillator(),lg=c.createGain();
+  l.frequency.value=.09;
+  lg.gain.value=.18;
+  l.connect(lg);
+  lg.connect(g2.gain);
+  l.start();
+
+  var l2=c.createOscillator(),lg2=c.createGain();
+  l2.frequency.value=.05;
+  lg2.gain.value=280;
+  l2.connect(lg2);
+  lg2.connect(f2.frequency);
+  l2.start();
+
+  var g3=c.createGain();
+  g3.gain.value=.01;
+  src(wb).connect(flt('highpass',3500)).connect(g3);
+  g3.connect(m);
+
+  var gp=snd.pen=c.createGain();
+  gp.gain.value=0;
+  src(wb).connect(flt('bandpass',2600,1.2)).connect(gp);
+  gp.connect(m);
+
+  setInterval(function(){
+    g1.gain.setTargetAtTime(.3+Math.random()*.45,c.currentTime,2.5)
+  },6000);
+
+  return true
+}
+
+function penS(){
+  if(!snd.on||!snd.pen)return;
+  var t=snd.ctx.currentTime,g=snd.pen.gain;
+  g.cancelScheduledValues(t);
+  g.setTargetAtTime(.2,t,.02);
+  g.setTargetAtTime(0,t+.07,.09)
+}
+
+window.__penS=penS;
+
+sb.addEventListener('click',function(){
+  if(!snd.ctx&&!initAudio())return;
+  snd.on=!snd.on;
+  snd.ctx.resume();
+
+  var t=snd.ctx.currentTime;
+  snd.m.gain.cancelScheduledValues(t);
+  snd.m.gain.setTargetAtTime(snd.on?.32:0,t,.5);
+
+  sb.setAttribute('aria-pressed',snd.on);
+  sb.querySelector('span').textContent='SOUND: '+(snd.on?'ON':'OFF')
+});
+
+/* ---------- intro ---------- */
+function anim(el,fn,D){
+  if(RM)return;
+  var k=[];
+  for(var i=0;i<=48;i++){
+    var t=i/48*D,v=fn(t);
+    k.push({transform:'translate('+v[0]+'px,'+v[1]+'px) scale('+v[2]+')'})
+  }
+  el.animate(k,{duration:D*1000,delay:150,easing:'linear',fill:'backwards'})
+}
+
+function intro(){
+  t0=performance.now();
+  h1.classList.remove('pre');
+
+  if(!RM){
+    h1.animate([{opacity:0},{opacity:1}],{
+      duration:700,
+      delay:300,
+      easing:'cubic-bezier(.3,0,.4,1)',
+      fill:'backwards'
+    });
+
+    var ex1=E(.5,1.8),ey1=E(1.1,3.2),es=E(.9,2.8);
+
+    anim($('#o-plane'),function(t){
+      return[-260*(1-ex1(t)),330*(1-ey1(t)),.5+.5*es(t)]
+    },3.6);
+
+    var a=E(1.3,3.6);
+
+    anim($('#o-car'),function(t){
+      return[13*(1-a(t)),-43*(1-a(t)),1]
+    },3.6);
+
+    var b=E(.4,1.3);
+
+    anim($('#o-radio'),function(t){
+      return[0,-19*(1-b(t)),1]
+    },1.3);
+
+    var c=E(.8,2.4);
+
+    ['#o-pine','#o-owl','#o-lamp'].forEach(function(q){
+      anim($(q),function(t){
+        return[0,-70*(1-c(t)),1]
+      },2.4)
+    })
+  }
+
+  dirty=1;
+  kick();
+}
+
+setTimeout(function(){
+  h1.classList.remove('pre')
+},3000);
+
+addEventListener('resize',layout);
+
+if(gl)setupGL();
+
+(document.fonts&&document.fonts.load
+  ?Promise.all([
+    document.fonts.load('800 100px Rubik'),
+    document.fonts.load('500 20px Rubik'),
+    document.fonts.load('24px "Bebas Neue"'),
+    document.fonts.load('500 16px "Fira Mono"')
+  ]).catch(function(){})
+  :Promise.resolve()
+).then(function(){
+  layout();
+  intro()
+});
+
 })();
 </script>
 </body>
